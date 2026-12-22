@@ -1,0 +1,9 @@
+**
+!themes/matfyz/assets/css/cyrillic.css
+!themes/matfyz/static/licenses/Geologica-OFL.txt
+!themes/matfyz/assets/fonts/*.woff2
+!themes/matfyz/assets/logos/FMFI-logo.svg
+!admin/package.json
+!admin/bun.lock
+!admin/*.js
+!admin/src/**

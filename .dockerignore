@@ -3,3 +3,6 @@ public/
 resources/_gen/
 .cache/
 .DS_Store
+
+admin/
+docker-compose.yml

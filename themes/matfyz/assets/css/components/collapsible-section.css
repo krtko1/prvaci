@@ -5,8 +5,10 @@
   background-color: var(--accent-strong);
   color: var(--white);
   padding: 10px 12px;
-  font-weight: 600;
-  font-size: clamp(14px, 1rem + 0.2vw, 16px);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -34,7 +36,7 @@
 }
 
 .collapsible-content {
-  font-size: clamp(14px, 1rem + 0.2vw, 16px);
+  font-size: 1.0625rem;
   text-align: justify;
   padding: 12px 12px;
   color: var(--text);

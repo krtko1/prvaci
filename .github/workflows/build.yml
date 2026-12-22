@@ -18,15 +18,6 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
-# Default to bash
-defaults:
-  run:
-    shell: bash
-
-env:
-  REGISTRY: ghcr.io
-  IMAGE_NAME: ghcr.io/krtko1/prvaci
-
 jobs:
   build:
     runs-on: ubuntu-latest

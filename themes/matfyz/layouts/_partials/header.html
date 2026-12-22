@@ -1,6 +1,9 @@
 <div class="site-header__inner container">
   <a class="brand" href="{{ site.Home.RelPermalink }}">
-    <img class="brand__logo" src="{{ "logos/FMFI-logo.svg" | relURL }}" alt="FMFI logo">
+    <picture>
+      <source media="(min-width: 40rem)" srcset="{{ (resources.Get "logos/FMFI-text.svg").RelPermalink }}">
+      <img class="brand__logo" src="{{ (resources.Get "logos/FMFI-logo.svg").RelPermalink }}" alt="">
+    </picture>
     <span class="brand__text">{{ site.Title }}</span>
   </a>
   <div class="site-header__nav">
@@ -24,7 +27,7 @@
       </details>
     </div>
     
-    <button class="menu-toggle" type="button" data-menu-toggle aria-controls="site-menu" aria-expanded="false">
+    <button class="menu-toggle" type="button" data-menu-toggle aria-label="{{ i18n "menu" }}" aria-controls="site-menu" aria-expanded="false">
       <span class="menu-toggle__icon" aria-hidden="true"></span>
     </button>
     {{ partial "menu.html" (dict "page" .) }}

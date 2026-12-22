@@ -1,10 +1,8 @@
 <div class="site-footer__inner container">
-  <!--
-  <div class="site-footer__branding">
-    <img class="footer-logo" src="{{ "logos/UK-logo.svg" | relURL }}" alt="UK logo">
-  </div>
-  -->
-
+  <picture>
+    <source media="(min-width: 40rem)" srcset="{{ (resources.Get "logos/UK-text.svg").RelPermalink }}">
+    <img class="site-footer__logo" src="{{ (resources.Get "logos/UK-logo.svg").RelPermalink }}" alt="Univerzita Komenského v Bratislave" lang="sk">
+  </picture>
   <div class="site-footer__content">
     <p class="site-footer__text">
       {{ i18n "footerTextContact" | safeHTML }}

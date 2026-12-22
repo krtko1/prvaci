@@ -1,0 +1,16 @@
+services:
+  site:
+    build: .
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      ADMIN_UPSTREAM: admin:3000
+    depends_on:
+      - admin
+    restart: unless-stopped
+  admin:
+    build:
+      context: .
+      dockerfile: admin/Dockerfile
+    env_file: admin/.env
+    restart: unless-stopped
