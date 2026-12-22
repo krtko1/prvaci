@@ -10,36 +10,52 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 0;
+  gap: 0.5rem;
+  padding-block: 0.875rem;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0rem;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
   text-decoration: none;
   color: var(--white);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .brand__logo {
-  width: 64px;
-  height: 64px;
+  display: block;
+  height: 2.75rem;
+  width: auto;
   filter: invert(1);
 }
 
+.brand picture {
+  flex-shrink: 0;
+}
+
 .brand__text {
-  font-size: 1.05rem;
+  font-size: clamp(0.9rem, 2vw, 1.25rem);
+  line-height: 1.2;
+}
+
+@media (min-width: 40rem) {
+  .brand__logo {
+    height: 4rem;
+  }
+
+  .brand__text {
+    border-left: 1px solid rgb(255 255 255 / 55%);
+    padding: 0.5rem 0 0.5rem clamp(0.5rem, 2vw, 1.5rem);
+  }
 }
 
 .site-header__nav {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: clamp(0.375rem, 2vw, 1rem);
 }
 
 .lang-switch {
@@ -67,7 +83,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .lang-dropdown summary::marker {
@@ -97,15 +113,7 @@
   display: block;
   padding: 0.5rem 0.75rem;
   color: var(--text);
-  font-weight: 600;
-}
-
-.menu-label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-  color: var(--white);
+  font-weight: 500;
 }
 
 .menu-toggle {
@@ -117,7 +125,7 @@
   border: 2px solid var(--white);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -158,16 +166,14 @@ body.menu-open .menu-toggle {
   min-height: 2.4rem;
 }
 
-@media (prefers-color-scheme: light) {
-  .site-header a:hover,
-  .site-header a:focus-visible {
-    color: var(--primary-tint-80);
-  }
+.site-header .brand:is(:hover, :focus-visible),
+.site-menu a:is(:hover, :focus-visible) {
+  color: var(--primary-tint-80);
+}
 
-  .site-header .lang-switch__link:hover,
-  .site-header .lang-switch__link:focus-visible {
-    border-color: var(--white);
-  }
+.lang-switch__link:is(:hover, :focus-visible) {
+  background: var(--bg);
+  color: var(--accent);
 }
 
 @media (prefers-color-scheme: dark) {
