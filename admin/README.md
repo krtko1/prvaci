@@ -67,8 +67,8 @@ Otvor [lokálny editor](http://127.0.0.1:3000/admin/). Ukážka číta miestne s
 
 ## Nasadenie
 
-1. V [nastaveniach GitHubu](https://github.com/settings/applications/new) zaregistruj OAuth App. Použi Homepage URL `https://navody.sluzby.fmph.uniba.sk/admin/` a Authorization callback URL `https://navody.sluzby.fmph.uniba.sk/admin/auth/callback`.
-2. V koreni repozitára skopíruj `admin/.env.example` do `admin/.env`. Doplň Client ID do `GITHUB_CLIENT_ID` a Client secret do `GITHUB_CLIENT_SECRET`. Tajomstvo patrí výlučne na server. Pre inú doménu uprav obe adresy v GitHube aj `ADMIN_ORIGIN` v konfigurácii. Origin je adresa s protokolom bez cesty a koncovej lomky.
+1. Pre FMFI návody je v `admin/.env.example` predvyplnené verejné Client ID. V [nastaveniach OAuth aplikácie](https://github.com/settings/developers) skontroluj Homepage URL `https://navody.sluzby.fmph.uniba.sk/admin/` a Redirect URI `https://navody.sluzby.fmph.uniba.sk/admin/auth/callback`.
+2. Na serveri pri prvom nasadení skopíruj `admin/.env.example` do `admin/.env` a do `GITHUB_CLIENT_SECRET` doplň Client Secret tej istej aplikácie. Ak používaš vlastnú OAuth aplikáciu, zmeň aj `GITHUB_CLIENT_ID`. Pre inú doménu uprav obe adresy v GitHube aj `ADMIN_ORIGIN` v konfigurácii. Origin je adresa s protokolom bez cesty a koncovej lomky.
 3. Spusti `docker compose up -d --build` z koreňa. Existujúci HTTPS proxy nasmeruj na `127.0.0.1:8080`. Verejný web obsluhuje Caddy, ktorý požiadavky pod `/admin/` posiela službe `admin:3000`. Zachovaj celú cestu, query parametre a hlavičku Origin. Pre OAuth callback neloguj query parametre.
 4. Otvor `/admin/` a skontroluj prihlásenie. Zmena titulku a kontrola rozdielu nezapisujú nič na GitHub. Zápis nastane až po potvrdení odoslania.
 
