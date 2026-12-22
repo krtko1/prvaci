@@ -1,6 +1,16 @@
-
 :80 {
     root * /usr/share/caddy
     encode zstd gzip
-    file_server
+
+    @editor {
+        path /admin /admin/*
+        expression `{env.ADMIN_UPSTREAM} != ""`
+    }
+    handle @editor {
+        redir /admin /admin/ 308
+        reverse_proxy {$ADMIN_UPSTREAM:admin:3000}
+    }
+    handle {
+        file_server
+    }
 }
