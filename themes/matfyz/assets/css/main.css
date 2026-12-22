@@ -1,9 +1,19 @@
+@import "cyrillic.css";
 @import "components/header.css";
 @import "components/menu.css";
 @import "components/footer.css";
 @import "components/collapsible-section.css";
 @import "components/breadcrumbs.css";
 
+@font-face {
+  font-family: "UK Sans";
+  src:
+    url("../fonts/UKSans-Light.woff2") format("woff2"),
+    url("../fonts/UKSans-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: "UK Sans";
@@ -38,9 +48,19 @@
 @font-face {
   font-family: "UK Sans";
   src:
+    url("../fonts/UKSans-Heavy.woff2") format("woff2"),
+    url("../fonts/UKSans-Heavy.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UK Sans";
+  src:
     url("../fonts/UKSans-Black.woff2") format("woff2"),
     url("../fonts/UKSans-Black.otf") format("opentype");
-  font-weight: 800;
+  font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
@@ -97,7 +117,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "UK Sans", "Segoe UI", sans-serif;
+  font-family: "UK Sans", "Geologica", sans-serif;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
   min-height: 100vh;
@@ -130,7 +150,7 @@ select {
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding-inline: var(--gutter);
 }
 
 .site-main {
@@ -164,10 +184,11 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "UK Sans", "Segoe UI", sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
   margin: 0 0 0.75rem;
 }
 
@@ -178,35 +199,55 @@ h6 {
 }
 
 .page-title {
-  font-size: clamp(2rem, 4vw, 3rem);
-}
-
-.page-meta {
-  font-size: 0.95rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
+  font-weight: 900;
+  font-size: clamp(1.65rem, 4vw, 3rem);
 }
 
 .content {
-  font-family: "Roboto", system-ui, sans-serif;
   font-size: clamp(15px, 0.95rem + 0.45vw, 18px);
   text-align: justify;
   line-height: 1.75;
   max-width: 70ch;
+  overflow-wrap: anywhere;
 }
 
 .content p {
   margin: 0 0 1.25rem;
 }
 
-.content h1,
-.content h2,
-.content h3,
-.content h4,
-.content h5,
-.content h6 {
-  font-family: "UK Sans", "Segoe UI", sans-serif;
+.content table,
+.content pre {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0;
+  text-align: left;
+}
+
+.content table {
+  border-collapse: collapse;
+}
+
+.content th,
+.content td {
+  border: 1px solid var(--border);
+  padding: .5rem .75rem;
+}
+
+.content th {
+  background: var(--surface);
+}
+
+.content pre {
+  padding: 1rem;
+}
+
+.content > p:first-child,
+.card__summary {
+  font-weight: 300;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-align: start;
 }
 
 .listing-grid {
@@ -243,8 +284,7 @@ h6 {
 }
 
 .card__summary {
-  font-family: "Roboto", system-ui, sans-serif;
-  color: var(--muted);
+  color: var(--text);
 }
 
 .terms {
@@ -256,7 +296,7 @@ h6 {
 .terms__label {
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-weight: 600;
+  font-weight: 500;
   margin-bottom: 0.5rem;
 }
 
@@ -277,16 +317,4 @@ h6 {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-size: 0.8rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  .brand__logo,
-  .footer-logo {
-    filter: invert(1);
-  }
-}
-
-body.menu-open .brand__logo,
-body.menu-open .footer-logo {
-  filter: invert(1);
 }
