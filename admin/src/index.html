@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Editor · FMFI návody</title>
+  <link rel="icon" href="/admin/logo.svg">
+  <link rel="stylesheet" href="/admin/main.css">
+  <script defer src="/admin/main.js"></script>
+</head>
+<body>
+  <main id="landing">
+    <article>
+      <div class="brand"><img src="/admin/logo.svg" alt="">FMFI návody</div>
+      <p id="loading" role="status">Načítavam editor…</p>
+      <div id="login" hidden>
+        <h1>Uprav návod</h1>
+        <p>Vyber si stránku, uprav text a pošli návrh na kontrolu. Na webe sa objaví až po schválení a zlúčení.</p>
+        <a class="button primary" href="/admin/auth/login"><i data-icon="GitPullRequest"></i>Prihlásiť sa cez GitHub</a>
+        <p class="muted">GitHub si vypýta prístup k verejným repozitárom (public_repo). Ak nemáš právo zápisu, pri odoslaní sa použije alebo vytvorí tvoj fork.</p>
+      </div>
+    </article>
+  </main>
+  <div id="workspace" hidden>
+    <button id="shade" aria-label="Zavrieť navigáciu"></button>
+    <aside>
+      <div class="brand"><img src="/admin/logo.svg" alt="">FMFI návody<span>Editor</span></div>
+      <div id="filters">
+        <label><i data-icon="Search"></i><input id="search" type="search" placeholder="Hľadať návod" aria-label="Hľadať návod"></label>
+        <select id="lang" aria-label="Jazyk návodov"><option value="sk">SK</option><option value="uk">UA</option><option value="en">EN</option></select>
+      </div>
+      <div id="libraryTools">
+        <button id="newPage"><i data-icon="Plus"></i>Nová stránka</button>
+        <button id="newSection"><i data-icon="FolderPlus"></i>Nová sekcia</button>
+        <button id="shared"><i data-icon="CalendarDays"></i>Spoločné údaje</button>
+      </div>
+      <nav aria-label="Návody"></nav>
+      <footer><i data-icon="CircleUserRound"></i><strong id="user"></strong><button id="logout" title="Odhlásiť sa" aria-label="Odhlásiť sa"><i data-icon="LogOut"></i></button></footer>
+    </aside>
+    <main id="page">
+      <header>
+        <button id="menu" aria-label="Zobraziť návody"><i data-icon="Menu"></i></button>
+        <div id="crumb"></div>
+        <span id="status" role="status"></span>
+        <button id="translate" title="Vytvoriť preklad" aria-label="Vytvoriť preklad"><i data-icon="Languages"></i></button>
+        <button id="source" title="Upraviť zdroj" aria-label="Upraviť zdroj"><i data-icon="FileCode"></i></button>
+        <button id="download" title="Stiahnuť zmeny" aria-label="Stiahnuť zmeny"><i data-icon="Download"></i></button>
+        <button id="review" class="primary" disabled><i data-icon="GitPullRequest"></i>Skontrolovať zmeny</button>
+      </header>
+      <div id="scroll">
+        <article>
+          <section id="fields" hidden>
+            <div class="fieldHeading">
+              <h1>Spoločné údaje</h1>
+              <button id="newField" class="primary"><i data-icon="Plus"></i>Nový údaj</button>
+            </div>
+            <p class="muted">Po zlúčení návrhu sa hodnota zmení vo všetkých uvedených návodoch. Odstrániť môžeš údaje, ktoré už nepoužíva žiadny návod ani preklad.</p>
+            <p class="muted">Ak ešte nepoznáš presný dátum, chýbajúcu časť nahraď otáznikmi, napríklad <strong>??.9.2026</strong>.</p>
+            <div id="fieldList"></div>
+          </section>
+          <div id="visual">
+          <div id="draftBar" hidden>
+            <div><strong id="draftTitle"></strong><div id="draftAddress" class="muted"></div></div>
+            <button id="addChild"><i data-icon="Plus"></i>Pridať stránku</button>
+            <button id="discardDraft"><i data-icon="Trash2"></i>Zahodiť</button>
+          </div>
+          <div id="tools">
+            <div id="toolbar" role="toolbar" aria-label="Formátovanie textu">
+              <select id="blockType" aria-label="Typ odseku">
+                <option value="p">Odsek</option>
+                <option value="1">Nadpis 1</option><option value="2">Nadpis 2</option><option value="3">Nadpis 3</option>
+                <option value="4">Nadpis 4</option><option value="5">Nadpis 5</option><option value="6">Nadpis 6</option>
+                <option value="code">Blok kódu</option>
+              </select>
+            </div>
+            <div id="tableTools" hidden></div>
+          </div>
+          <textarea id="title" rows="1" aria-label="Názov návodu" placeholder="Názov návodu"></textarea>
+          <textarea id="summary" rows="1" aria-label="Krátky opis" placeholder="Krátky opis"></textarea>
+          <section id="body"></section>
+          <div class="insert">
+            <button id="addText"><i data-icon="Plus"></i>Pridať text</button>
+            <button id="add"><i data-icon="Plus"></i>Pridať otázku</button>
+          </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+  <div id="context" popover="manual" role="menu" aria-label="Možnosti úpravy"></div>
+  <dialog id="block">
+    <h2></h2>
+    <button id="up"><i data-icon="ArrowUp"></i>Presunúť vyššie</button>
+    <button id="down"><i data-icon="ArrowDown"></i>Presunúť nižšie</button>
+    <button id="before">Vložiť text pred blok</button>
+    <button id="after">Vložiť text za blok</button>
+    <button id="newQuestion">Vložiť otázku za blok</button>
+    <button id="remove">Odstrániť blok</button>
+    <button class="cancel">Zrušiť</button>
+  </dialog>
+  <dialog id="sourceDialog">
+    <form>
+      <h2>Zdrojový text</h2>
+      <textarea id="raw" aria-label="Zdrojový text" spellcheck="false"></textarea>
+      <p role="alert"></p>
+      <div class="actions"><button type="button" class="cancel">Zrušiť</button><button class="primary">Použiť zmeny</button></div>
+    </form>
+  </dialog>
+  <dialog id="create">
+    <form>
+      <h2>Nová stránka</h2>
+      <p class="muted" id="createHint"></p>
+      <label>Názov<input id="pageTitle" required></label>
+      <label>Jazyk<select id="pageLang"></select></label>
+      <label>Nadradená sekcia<select id="parent" required></select></label>
+      <label>Posledná časť adresy<input id="slug" pattern="[a-z0-9][a-z0-9_\-]*" placeholder="napr. studijny-plan" required></label>
+      <div id="pageAddress" class="muted"></div>
+      <p role="alert"></p>
+      <div class="actions"><button type="button" class="cancel">Zrušiť</button><button class="primary">Pokračovať</button></div>
+    </form>
+  </dialog>
+  <dialog id="calendar" aria-label="Vybrať dátum" lang="sk">
+    <div class="calendarHeader">
+      <button id="previousMonth" aria-label="Predchádzajúci mesiac">‹</button>
+      <select aria-label="Mesiac"></select>
+      <input aria-label="Rok" type="number" min="1" max="9999" required>
+      <button id="nextMonth" aria-label="Nasledujúci mesiac">›</button>
+    </div>
+    <div class="weekdays" aria-hidden="true">
+      <span>Po</span><span>Ut</span><span>St</span><span>Št</span><span>Pi</span><span>So</span><span>Ne</span>
+    </div>
+    <div class="days" role="group" aria-label="Deň"></div>
+    <div class="actions"><button id="today">Dnes</button><button class="cancel">Zrušiť</button></div>
+  </dialog>
+  <dialog id="createField">
+    <form>
+      <h2>Nový spoločný údaj</h2>
+      <label>Skupina<select id="fieldGroup"></select></label>
+      <label>Názov novej skupiny<input id="groupName" placeholder="napr. Ubytovanie" required></label>
+      <label>Názov<input id="fieldName" aria-describedby="nameHint" placeholder="napr. Začiatok zápisu" required></label>
+      <div class="muted" id="nameHint">Pod týmto názvom nájdeš údaj pri písaní návodu.</div>
+      <label>Typ<select id="fieldType" aria-describedby="typeHint">
+        <option value="text">Text</option><option value="date">Dátum</option><option value="url">Odkaz</option>
+      </select></label>
+      <div class="muted" id="typeHint"></div>
+      <label id="valueLabel" for="fieldValue">Hodnota</label>
+      <div id="fieldControl"></div>
+      <p class="muted" id="fieldNote"></p>
+      <p role="alert"></p>
+      <div class="actions"><button type="button" class="cancel">Zrušiť</button><button class="primary">Pridať údaj</button></div>
+    </form>
+  </dialog>
+  <dialog id="inline">
+    <form>
+      <h2>Spoločný údaj</h2>
+      <div id="eventControls">
+        <label>Hodnota<select id="eventKey" required></select></label>
+        <button type="button" id="createInline"><i data-icon="Plus"></i>Nový údaj</button>
+        <button type="button" id="insertSharedLink"><i data-icon="Link2"></i>Vložiť spoločný odkaz</button>
+      </div>
+      <label>Adresa<input id="email" type="email" required></label>
+      <div class="actions"><button type="button" class="cancel">Zrušiť</button><button class="primary">Použiť</button></div>
+    </form>
+  </dialog>
+  <dialog id="image">
+    <form>
+      <h2>Obrázok</h2>
+      <label>Nahrať z počítača<input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+      <div id="size" class="muted" role="status"></div>
+      <label>Alebo vložiť adresu<input id="imageSrc" placeholder="https://…"></label>
+      <label>Alternatívny text<input id="imageAlt" placeholder="Čo je na obrázku?"></label>
+      <p id="imageError" role="alert"></p>
+      <div class="actions"><button type="button" class="cancel">Zrušiť</button><button class="primary">Použiť</button></div>
+    </form>
+  </dialog>
+  <dialog id="link">
+    <form>
+      <h2>Odkaz</h2>
+      <label>Cieľ odkazu<select id="linkKind">
+        <option value="manual">Vlastná adresa</option>
+        <option value="shared">Spoločný odkaz</option>
+        <option value="page">Stránka návodov</option>
+      </select></label>
+      <label>Adresa<input id="url" type="text" placeholder="https://…" required></label>
+      <div id="linkChoices">
+        <label><span id="targetLabel"></span><select id="linkTarget" required></select></label>
+        <div class="muted" id="linkPreview"></div>
+        <button type="button" id="createLink"><i data-icon="Plus"></i>Nový spoločný odkaz</button>
+      </div>
+      <label>Text odkazu <span class="muted" id="linkLanguage"></span><input id="linkText" list="captions"></label>
+      <datalist id="captions"></datalist>
+      <p class="muted" id="linkHint">Text platí len pre toto miesto v návode. Ostatné preklady sa nezmenia.</p>
+      <div class="actions">
+        <button type="button" id="removeLink">Odstrániť odkaz</button>
+        <button type="button" class="cancel">Zrušiť</button>
+        <button class="primary">Použiť</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="changes">
+    <form>
+      <h2>Kontrola zmien</h2>
+      <p id="filename" class="muted"></p>
+      <label>Názov návrhu<input id="message" maxlength="150" required></label>
+      <div id="diff"></div>
+      <p id="notice"></p>
+      <div id="error" role="alert"></div>
+      <div class="actions">
+        <button type="button" class="cancel">Späť do editora</button>
+        <button class="primary" id="send"><i data-icon="GitPullRequest"></i>Vytvoriť pull request</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="success">
+    <h2>Návrh je na GitHube</h2>
+    <p>Zmeny čakajú na kontrolu. Na webe sa zmeny zobrazia po zlúčení návrhu.</p>
+    <div class="actions"><button class="cancel">Späť k návodom</button><a class="button primary" target="_blank" rel="noopener"></a></div>
+  </dialog>
+</body>
+</html>
